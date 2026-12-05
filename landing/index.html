@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S.S.R. Filter - Lightning-Fast AJAX Filtering for WooCommerce & WordPress</title>
+  <meta name="description" content="High-performance, enterprise-grade AJAX filtering for WooCommerce products and WordPress posts. Built by S.S.R. with dual price sliders, instant search, off-canvas drawers, and zero page reloads.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/images/ssr-icon-badge.png">
+</head>
+<body>
+
+  <!-- Ambient Glowing Background Mesh -->
+  <div class="ambient-glow">
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-blob blob-3"></div>
+    <div class="ambient-blob blob-4"></div>
+  </div>
+
+  <!-- Glassmorphic Sticky Header (Strictly NO Login Option) -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#hero" class="brand">
+        <img src="assets/images/ssr-logo.png" alt="S.S.R. Filter Logo" class="brand-logo-img">
+        <span class="brand-name">S.S.R. Filter</span>
+        <span class="brand-badge">PRO & FREE</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <ul class="nav-menu">
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#dashboard" class="nav-link">Builder Showcase</a></li>
+        <li><a href="#usecases" class="nav-link">How It Works</a></li>
+        <li><a href="#comparison" class="nav-link">Free vs Pro</a></li>
+        <li><a href="#contact" class="nav-link">Contact Us</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="container hero-grid">
+      
+      <!-- Hero Left: Headline & Copy -->
+      <div class="hero-content">
+        <div class="hero-pill-badge">
+          <span class="pulse-dot"></span>
+          <span>By S.S.R. • Enterprise AJAX Engine</span>
+        </div>
+
+        <h1 class="hero-title">
+          Lightning-Fast AJAX Product Filtering <span class="gradient-text">for WooCommerce</span>
+        </h1>
+
+        <p class="hero-desc">
+          Empower your shoppers with Amazon-grade instant product filtering. Zero page reloads, dual price range sliders, live search autocomplete, rating stars, and off-canvas slide-in mobile drawers.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#contact" class="btn-glass btn-primary" style="padding: 0.85rem 1.75rem; font-size: 1rem;">
+            <span>Download Core Free</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 18h16"/></svg>
+          </a>
+          <a href="#comparison" class="btn-glass btn-secondary" style="padding: 0.85rem 1.6rem; font-size: 1rem;">
+            <span>Explore Pro Roadmap</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </a>
+        </div>
+
+        <div class="hero-stats-row">
+          <div class="hero-stat-item">
+            <span class="hero-stat-val">&lt; 35ms</span>
+            <span class="hero-stat-lbl">AJAX Latency</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-val">100k+</span>
+            <span class="hero-stat-lbl">Product Scale</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-val">100%</span>
+            <span class="hero-stat-lbl">Free Core Engine</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Right: Live Interactive Glassmorphic Demo -->
+      <div class="glass-panel hero-visual-card">
+        <div class="demo-header">
+          <div class="demo-dots">
+            <span class="demo-dot dot-red"></span>
+            <span class="demo-dot dot-yellow"></span>
+            <span class="demo-dot dot-green"></span>
+          </div>
+          <div class="demo-title-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            Interactive Filter Canvas
+          </div>
+        </div>
+
+        <!-- Filter Mock Form Controls -->
+        <div class="demo-filter-body">
+          
+          <!-- Search box -->
+          <div class="demo-search-box">
+            <svg class="demo-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" class="demo-search-input" placeholder="Search products (e.g. Jacket, Sneaker)..." value="Winter Coat">
+          </div>
+
+          <!-- Price Slider -->
+          <div>
+            <div class="demo-section-title">
+              <span>Price Range ($)</span>
+              <span style="font-size: 0.75rem; color: #60a5fa; font-weight: 600;">$20 - $180</span>
+            </div>
+            <div class="demo-range-slider">
+              <div class="demo-range-bar"></div>
+              <div class="demo-thumb-left"></div>
+              <div class="demo-thumb-right"></div>
+            </div>
+            <div class="demo-price-labels">
+              <span>Min: $0</span>
+              <span>Max: $250</span>
+            </div>
+          </div>
+
+          <!-- Categories List -->
+          <div>
+            <div class="demo-section-title">
+              <span>Product Categories</span>
+              <span style="font-size: 0.7rem; color: #94a3b8;">Click to test</span>
+            </div>
+            <div class="demo-check-list">
+              <div class="demo-check-item">
+                <div class="demo-check-left">
+                  <div class="demo-check-box checked">✓</div>
+                  <span>Outerwear & Coats</span>
+                </div>
+                <span class="demo-badge-count">28</span>
+              </div>
+              <div class="demo-check-item">
+                <div class="demo-check-left">
+                  <div class="demo-check-box"></div>
+                  <span>Footwear & Boots</span>
+                </div>
+                <span class="demo-badge-count">45</span>
+              </div>
+              <div class="demo-check-item">
+                <div class="demo-check-left">
+                  <div class="demo-check-box"></div>
+                  <span>Accessories</span>
+                </div>
+                <span class="demo-badge-count">19</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Ratings -->
+          <div>
+            <div class="demo-section-title">
+              <span>Customer Reviews</span>
+            </div>
+            <div class="demo-check-list">
+              <div class="demo-check-item">
+                <div class="demo-check-left">
+                  <div class="demo-check-box"></div>
+                  <span style="color: #fbbf24; letter-spacing: 2px;">★★★★☆</span>
+                  <span style="font-size: 0.75rem; color: #94a3b8; margin-left: 4px;">4 Stars & Above</span>
+                </div>
+                <span class="demo-badge-count">34</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Availability & On Sale -->
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0;">
+            <div class="demo-check-item" style="margin: 0;">
+              <div class="demo-check-left">
+                <div class="demo-check-box checked">✓</div>
+                <span>In Stock Only</span>
+              </div>
+            </div>
+            <span style="font-size: 0.75rem; color: #10b981; font-weight: 600;">● Active</span>
+          </div>
+
+          <!-- Apply Button Mode Row with Dynamic Pending Count Badge -->
+          <div class="demo-apply-row">
+            <button type="button" class="btn-apply-demo" id="demo-apply-btn">
+              <span>Apply Filters</span>
+              <span id="demo-pending-count">(1)</span>
+            </button>
+            <button type="button" class="btn-reset-demo" id="demo-reset-btn">
+              Reset
+            </button>
+          </div>
+
+          <!-- Toast Feedback for AJAX trigger -->
+          <div id="demo-toast-feedback" style="display: none; font-size: 0.75rem; padding: 0.5rem; text-align: center; border-radius: 6px; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); color: #93c5fd;"></div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4 Core Value Badges Row -->
+  <section class="value-badges-section" id="features">
+    <div class="container value-badges-grid">
+      
+      <div class="glass-panel value-badge-card">
+        <div class="badge-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="badge-info">
+          <h4>Zero Page Reloads</h4>
+          <p>Instant AJAX query engine replaces products on-the-fly without refreshing the page.</p>
+        </div>
+      </div>
+
+      <div class="glass-panel value-badge-card">
+        <div class="badge-icon-wrap" style="color: #10b981; background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="12" x2="18" y2="12"/></svg>
+        </div>
+        <div class="badge-info">
+          <h4>100% Free Core</h4>
+          <p>Full AJAX filtering, dual slider, category trees, and mobile drawers included forever.</p>
+        </div>
+      </div>
+
+      <div class="glass-panel value-badge-card">
+        <div class="badge-icon-wrap" style="color: #a855f7; background: rgba(168, 85, 247, 0.15); border-color: rgba(168, 85, 247, 0.3);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 12l-4-4-4 4M12 16V8"/></svg>
+        </div>
+        <div class="badge-info">
+          <h4>100k+ Product Scale</h4>
+          <p>Heavy WooCommerce catalogues filtered smoothly with optimized SQL index queries.</p>
+        </div>
+      </div>
+
+      <div class="glass-panel value-badge-card">
+        <div class="badge-icon-wrap" style="color: #06b6d4; background: rgba(6, 182, 212, 0.15); border-color: rgba(6, 182, 212, 0.3);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        </div>
+        <div class="badge-info">
+          <h4>Mobile-First Drawer</h4>
+          <p>Fluid off-canvas slide-in left/right panel gives phone shoppers seamless filtering.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Platform Compatibility / Works With Section -->
+  <section class="integration-section">
+    <div class="container">
+      <span class="section-eyebrow">Seamless Integrations</span>
+      <h2 class="section-heading">Works With Your Favorite WordPress Stack</h2>
+      <p class="section-subtitle">
+        Zero theme locks or proprietary lock-ins. S.S.R. Filter plugs into standard WooCommerce templates, popular block themes, and modern page builders effortlessly.
+      </p>
+
+      <div class="integration-logos-row">
+        <div class="integration-chip">
+          <div class="integration-icon">🛒</div>
+          <span>WooCommerce</span>
+        </div>
+        <div class="integration-chip">
+          <div class="integration-icon">🎨</div>
+          <span>Elementor &amp; Elementor Pro</span>
+        </div>
+        <div class="integration-chip">
+          <div class="integration-icon">🧱</div>
+          <span>Gutenberg Block Editor</span>
+        </div>
+        <div class="integration-chip">
+          <div class="integration-icon">⚡</div>
+          <span>Bricks Builder &amp; Divi</span>
+        </div>
+        <div class="integration-chip">
+          <div class="integration-icon">📑</div>
+          <span>Classic WordPress Themes</span>
+        </div>
+        <div class="integration-chip">
+          <div class="integration-icon">🧩</div>
+          <span>ACF Custom Fields (Pro)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Personal Dashboard / Filter Builder Showcase Section -->
+  <section class="dashboard-showcase-section" id="dashboard">
+    <div class="container showcase-grid">
+      
+      <!-- Visual Admin Mockup -->
+      <div class="glass-panel dashboard-mockup-frame">
+        <div class="mockup-inner-header">
+          <div class="mockup-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.5"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span>S.S.R. Filter Setup &amp; Assignment Rules</span>
+          </div>
+          <span style="font-size: 0.7rem; color: #10b981; font-weight: 700; background: rgba(16, 185, 129, 0.15); padding: 2px 8px; border-radius: 999px;">● Auto-Sync Active</span>
+        </div>
+
+        <div class="mockup-grid-preview">
+          <!-- Row 1 -->
+          <div class="mockup-row">
+            <div class="mockup-field">
+              <label>Filter Set Title</label>
+              <div class="mockup-input-box">Shop Main Filter</div>
+            </div>
+            <div class="mockup-field">
+              <label>Layout Style</label>
+              <div class="mockup-input-box">Off-Canvas Drawer / Sidebar ▾</div>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="mockup-row">
+            <div class="mockup-field">
+              <label>Filter Mode / Trigger</label>
+              <div class="mockup-input-box" style="color: #60a5fa; font-weight: 600;">Instant AJAX / Apply Button ▾</div>
+            </div>
+            <div class="mockup-field">
+              <label>Apply Button Label</label>
+              <div class="mockup-input-box">Apply Filters</div>
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="mockup-row">
+            <div class="mockup-field">
+              <label>Target Page Location</label>
+              <div class="mockup-input-box">WooCommerce Shop &amp; Archives ▾</div>
+            </div>
+            <div class="mockup-field">
+              <label>Device Display</label>
+              <div class="mockup-input-box">All Devices (Desktop + Mobile) ▾</div>
+            </div>
+          </div>
+
+          <!-- Element Stack Mock -->
+          <div style="margin-top: 0.5rem;">
+            <label style="font-size: 0.725rem; font-weight: 600; color: #94a3b8; text-transform: uppercase;">Active Filter Elements</label>
+            <div class="mockup-elements-list">
+              <div class="mockup-element-item">
+                <span>📁 Categories Accordion (Hierarchical)</span>
+                <span style="color: #64748b;">☰ Drag</span>
+              </div>
+              <div class="mockup-element-item">
+                <span>💰 Dual Price Range Slider</span>
+                <span style="color: #64748b;">☰ Drag</span>
+              </div>
+              <div class="mockup-element-item">
+                <span>🔍 Live Search with Autocomplete</span>
+                <span style="color: #64748b;">☰ Drag</span>
+              </div>
+              <div class="mockup-element-item">
+                <span>⭐ Customer Reviews &amp; Star Rating</span>
+                <span style="color: #64748b;">☰ Drag</span>
+              </div>
+              <div class="mockup-element-item">
+                <span>📦 Stock Availability &amp; On-Sale Toggles</span>
+                <span style="color: #64748b;">☰ Drag</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Feature Bullets Content -->
+      <div>
+        <span class="section-eyebrow">Enterprise Control</span>
+        <h2 class="section-heading" style="font-size: 2rem;">Intuitive Visual Builder Designed for Growth</h2>
+        <p class="section-subtitle" style="margin: 0 0 1.75rem 0;">
+          Configure complex shop filter systems in minutes. S.S.R. Filter gives you granular visual controls without writing a single line of PHP or CSS.
+        </p>
+
+        <ul class="feature-bullets-list">
+          <li class="feature-bullet-item">
+            <div class="bullet-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="bullet-text">
+              <h4>Dual Trigger Modes: Instant AJAX or Apply Button</h4>
+              <p>Choose real-time instant filtering as users click, or activate the manual Apply Button mode equipped with live pending count badges and pulsing glow.</p>
+            </div>
+          </li>
+
+          <li class="feature-bullet-item">
+            <div class="bullet-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="bullet-text">
+              <h4>Adaptive Dual Price Range Slider</h4>
+              <p>Dynamic minimum and maximum price calculation based on your live inventory, featuring currency symbols and smooth dual-handle dragging.</p>
+            </div>
+          </li>
+
+          <li class="feature-bullet-item">
+            <div class="bullet-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="bullet-text">
+              <h4>Live Search with Thumbnail Autocomplete</h4>
+              <p>As-you-type product search suggestions with direct SKU matching and thumbnail previews, cutting shopping search friction down to milliseconds.</p>
+            </div>
+          </li>
+
+          <li class="feature-bullet-item">
+            <div class="bullet-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="bullet-text">
+              <h4>Off-Canvas Mobile Drawer &amp; Accordion Sidebar</h4>
+              <p>Clean slide-in drawer for smartphone shoppers with backdrop overlay, and sleek collapsible accordion cards for desktop sidebars.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Step-by-Step Use-Case Guide (01, 02, 03, 04) -->
+  <section class="usecases-section" id="usecases">
+    <div class="container">
+      <div style="text-align: center;">
+        <span class="section-eyebrow">Step-by-Step Onboarding</span>
+        <h2 class="section-heading">How S.S.R. Filter Works on Your Store</h2>
+        <p class="section-subtitle">
+          Follow this four-step implementation guide to transform your WooCommerce catalog into a fast, effortless buying experience.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        
+        <!-- Step 01 -->
+        <div class="glass-panel step-card">
+          <div class="step-number-pill">01</div>
+          <div class="step-details">
+            <h3>Connect &amp; Auto-Detect</h3>
+            <p>
+              Install and activate S.S.R. Filter in WordPress. The engine immediately scans your WooCommerce catalogue, product taxonomies (categories, tags), dynamic price boundaries, and stock availability with zero manual database mapping.
+            </p>
+            <div class="step-tags">
+              <span class="step-tag">1-Click Setup</span>
+              <span class="step-tag">Zero SQL Setup</span>
+              <span class="step-tag">WooCommerce Native</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="glass-panel step-card">
+          <div class="step-number-pill" style="color: #34d399; background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.3);">02</div>
+          <div class="step-details">
+            <h3>Design Your Filter Layout</h3>
+            <p>
+              Open the visual Filter Builder. Drag and drop your desired elements: Dual Price Slider, Category Trees, Live Search with Autocomplete, Star Rating Reviews, and Stock Status. Choose Sidebar or Mobile Off-Canvas Drawer.
+            </p>
+            <div class="step-tags">
+              <span class="step-tag">Drag &amp; Drop</span>
+              <span class="step-tag">Mobile Off-Canvas</span>
+              <span class="step-tag">Collapsible Trees</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="glass-panel step-card">
+          <div class="step-number-pill" style="color: #a78bfa; background: rgba(168, 85, 247, 0.12); border-color: rgba(168, 85, 247, 0.3);">03</div>
+          <div class="step-details">
+            <h3>Select Filter Trigger Mode</h3>
+            <p>
+              Choose how your shoppers trigger filter queries. Use <strong>Instant Auto-AJAX</strong> for instantaneous DOM updates as shoppers click, or select <strong>Apply Button</strong> mode with live pending count badges (e.g. <code>Apply Filters (1)</code>) for multi-selection.
+            </p>
+            <div class="step-tags">
+              <span class="step-tag">Instant Auto-AJAX</span>
+              <span class="step-tag">Pending Count Badge</span>
+              <span class="step-tag">URL Permalinks</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 04 -->
+        <div class="glass-panel step-card">
+          <div class="step-number-pill" style="color: #38bdf8; background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.3);">04</div>
+          <div class="step-details">
+            <h3>Publish &amp; Boost Conversions</h3>
+            <p>
+              Target your main WooCommerce Shop page, specific archive categories, or embed anywhere using the <code>[ssrfilter]</code> shortcode or Elementor widget. Shoppers find what they want in seconds with zero page reload friction.
+            </p>
+            <div class="step-tags">
+              <span class="step-tag">Zero Page Reload</span>
+              <span class="step-tag">Higher Cart Value</span>
+              <span class="step-tag">Reduced Bounce Rate</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Workflow Diagram -->
+  <section class="process-section">
+    <div class="container">
+      <span class="section-eyebrow">Conversion Flow</span>
+      <h2 class="section-heading">The S.S.R. Filter Engine Workflow</h2>
+      <p class="section-subtitle">
+        Optimized from the ground up to minimize database overhead while delivering instant results to your shoppers.
+      </p>
+
+      <div class="process-flow-row">
+        
+        <div class="glass-panel process-node">
+          <div class="process-node-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <h4>1. Auto-Detect</h4>
+          <p>Scans products, taxonomy counts, price limits, and inventory automatically.</p>
+        </div>
+
+        <div class="process-connector">➔</div>
+
+        <div class="glass-panel process-node">
+          <div class="process-node-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          </div>
+          <h4>2. Shopper Interacts</h4>
+          <p>User clicks categories, drags dual price slider, or types live search.</p>
+        </div>
+
+        <div class="process-connector">➔</div>
+
+        <div class="glass-panel process-node">
+          <div class="process-node-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h4>3. Sub-50ms AJAX</h4>
+          <p>Optimized SQL query runs in the background with zero page reload.</p>
+        </div>
+
+        <div class="process-connector">➔</div>
+
+        <div class="glass-panel process-node">
+          <div class="process-node-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <h4>4. Instant Grid Update</h4>
+          <p>Product loop re-renders smoothly, syncing the URL back/forward history.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Free vs Pro Comparison Matrix -->
+  <section class="matrix-section" id="comparison">
+    <div class="container">
+      <div style="text-align: center;">
+        <span class="section-eyebrow">Clear &amp; Transparent</span>
+        <h2 class="section-heading">S.S.R. Filter Free vs S.S.R. Filter Pro</h2>
+        <p class="section-subtitle">
+          Every feature detailed below exists in the plugin or is actively shipping in our upcoming Pro update. No false promises.
+        </p>
+      </div>
+
+      <div class="matrix-table-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th class="feature-col">Feature &amp; Capability</th>
+              <th class="plan-col">Core Free Version</th>
+              <th class="plan-col" style="color: #fbbf24;">S.S.R. Filter Pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>High-Performance AJAX Engine</strong>
+                <div class="feature-col-desc">Instant zero-reload WooCommerce product filtering under 50ms latency</div>
+              </td>
+              <td class="plan-col"><span class="check-icon-yes">✓ Included</span></td>
+              <td class="plan-col"><span class="check-icon-yes">✓ Included</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Hierarchical Category &amp; Tag Accordions</strong>
+                <div class="feature-col-desc">Smooth collapsible category trees with live product count badges</div>
+              </td>
+              <td class="plan-col"><span class="check-icon-yes">✓ Included</span></td>
+              <td class="plan-col"><span class="check-icon-yes">✓ Included</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Dual-Handle Price Range Slider</strong>
+                <div class="feature-col-desc">Real-time currency formatting, dual min/max sliders, smooth drag</div>
+              </td>
+              <td class="plan-col"><span class="check-icon-yes">✓ Included</span></td>
+              <td class="plan-col"><span class="check-icon-yes">✓ Included</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Live Search with Autocomplete</strong>
+                <div class="feature-col-desc">Instant keyword match, thumbnail suggestions, and direct SKU search</div>
+              </td>
+              <td class="plan-col"><span class="check-icon-yes">✓ Included</span></td>
+              <td class="plan-col"><span class="check-icon-yes">✓ Included</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Customer Reviews &amp; Star Rating Filter</strong>
+                <div class="feature-col-desc">Filter 1 to 5 star rated products with one-click rating checkboxes</div>
+              </td>
+              <td class="plan-col"><span class="check-icon-yes">✓ Included</span></td>
+              <td class="plan-col"><span class="check-icon-yes">✓ Included</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Stock Availability &amp; On-Sale Toggles</strong>
+                <div class="feature-col-desc">Fast toggles for In Stock, Out of Stock, and On-Sale discounted items</div>
+              </td>
+              <td class="plan-col"><span class="check-icon-yes">✓ Included</span></td>
+              <td class="plan-col"><span class="check-icon-yes">✓ Included</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Dual Trigger Modes (Instant vs Apply Button)</strong>
+                <div class="feature-col-desc">Instant auto AJAX on click OR Apply Button mode with pending count badge</div>
+              </td>
+              <td class="plan-col"><span class="check-icon-yes">✓ Included</span></td>
+              <td class="plan-col"><span class="check-icon-yes">✓ Included</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Mobile Off-Canvas Slide Drawer</strong>
+                <div class="feature-col-desc">Left and Right slide-in drawer layout with smooth backdrop overlay</div>
+              </td>
+              <td class="plan-col"><span class="check-icon-yes">✓ Included</span></td>
+              <td class="plan-col"><span class="check-icon-yes">✓ Included</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>URL Permalinks &amp; History Sync</strong>
+                <div class="feature-col-desc">Shareable filtered URLs with native browser Back/Forward navigation</div>
+              </td>
+              <td class="plan-col"><span class="check-icon-yes">✓ Included</span></td>
+              <td class="plan-col"><span class="check-icon-yes">✓ Included</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Visual Color Swatches</strong>
+                <div class="feature-col-desc">Hex color circles, custom borders, and active checkmarks for clothing/fashion</div>
+              </td>
+              <td class="plan-col" style="color: #64748b;">—</td>
+              <td class="plan-col"><span class="badge-pro-tag">PRO (Coming Soon)</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Size &amp; Dimension Pills</strong>
+                <div class="feature-col-desc">Clean button pills for apparel sizes (XS, S, M, L, XL, XXL) or tech specs</div>
+              </td>
+              <td class="plan-col" style="color: #64748b;">—</td>
+              <td class="plan-col"><span class="badge-pro-tag">PRO (Coming Soon)</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>ACF &amp; Custom Meta Filtering</strong>
+                <div class="feature-col-desc">Filter by any Advanced Custom Fields, custom taxonomy, or post meta key</div>
+              </td>
+              <td class="plan-col" style="color: #64748b;">—</td>
+              <td class="plan-col"><span class="badge-pro-tag">PRO (Coming Soon)</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>SSR Loop Grid Builder Widget</strong>
+                <div class="feature-col-desc">Native visual loop grid builder — zero reliance on Elementor Pro Loop Grid</div>
+              </td>
+              <td class="plan-col" style="color: #64748b;">—</td>
+              <td class="plan-col"><span class="badge-pro-tag">PRO (Coming Soon)</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Live Shopper Search &amp; Filter Analytics</strong>
+                <div class="feature-col-desc">Track interaction counts, most-filtered terms, and zero-result queries</div>
+              </td>
+              <td class="plan-col" style="color: #64748b;">—</td>
+              <td class="plan-col"><span class="badge-pro-tag">PRO (Coming Soon)</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Dynamic Archive &amp; Category Rules</strong>
+                <div class="feature-col-desc">Display custom filter sets tailored to specific product categories or tags</div>
+              </td>
+              <td class="plan-col" style="color: #64748b;">—</td>
+              <td class="plan-col"><span class="badge-pro-tag">PRO (Coming Soon)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Us / Query Email Section -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="glass-panel contact-card-wrap">
+        
+        <div class="contact-card-header">
+          <span class="section-eyebrow">Direct Contact &amp; Support</span>
+          <h2>Have a Question or Need Pro Access?</h2>
+          <p>
+            Send us your query directly. Submitting the form opens Gmail in a new tab with your message pre-filled so you can review and send it in one click.
+          </p>
+        </div>
+
+        <form id="ssr-contact-form" class="contact-form">
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-name" class="form-label">Your Name *</label>
+              <input type="text" id="contact-name" class="form-control" placeholder="e.g. John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="contact-email" class="form-label">Your Email Address *</label>
+              <input type="email" id="contact-email" class="form-control" placeholder="e.g. john@example.com" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-topic" class="form-label">Subject / Inquiry Topic *</label>
+            <select id="contact-topic" class="form-control" required>
+              <option value="General Question">General Question about S.S.R. Filter</option>
+              <option value="Pro Early Access">Request S.S.R. Filter Pro Early Access</option>
+              <option value="Feature Suggestion">Feature Suggestion / Feedback</option>
+              <option value="Technical Support">Technical Setup Assistance</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message" class="form-label">Your Query / Message *</label>
+            <textarea id="contact-message" class="form-control" placeholder="Type your inquiry, feature request, or WooCommerce setup details here..." required></textarea>
+          </div>
+
+          <div class="contact-actions">
+            <button type="submit" class="btn-send-email">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <span>Send Query via Gmail</span>
+            </button>
+          </div>
+
+          <!-- Frosted status box populated by script.js -->
+          <div id="email-status-box" class="email-status-box"></div>
+
+          <div class="direct-mail-helper">
+            <span>Direct Email:</span>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ssr.filter.team@gmail.com" target="_blank" rel="noopener noreferrer" class="direct-mail-link">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              ssr.filter.team@gmail.com
+            </a>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (Strictly NO Login Option) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        
+        <div>
+          <a href="#hero" class="brand" style="margin-bottom: 0.75rem;">
+            <img src="assets/images/ssr-logo.png" alt="S.S.R. Filter" class="brand-logo-img">
+            <span class="brand-name">S.S.R. Filter</span>
+          </a>
+          <p class="footer-brand-desc">
+            High-performance, enterprise-grade AJAX filtering for WooCommerce products and WordPress posts. Handcrafted for maximum speed, Amazon/Flipkart scale, and conversion optimization.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Core Features</h5>
+          <ul class="footer-links">
+            <li><a href="#features">Dual Price Slider</a></li>
+            <li><a href="#features">Category Accordions</a></li>
+            <li><a href="#features">Live Search Autocomplete</a></li>
+            <li><a href="#features">Mobile Off-Canvas Drawer</a></li>
+            <li><a href="#features">Instant &amp; Apply Modes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Quick Navigation</h5>
+          <ul class="footer-links">
+            <li><a href="#hero">Overview</a></li>
+            <li><a href="#dashboard">Builder Showcase</a></li>
+            <li><a href="#usecases">How It Works (01-04)</a></li>
+            <li><a href="#comparison">Free vs Pro Matrix</a></li>
+            <li><a href="#contact">Contact &amp; Inquiries</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          © 2026 <strong>S.S.R. Filter</strong> by <strong>S.S.R</strong>. All rights reserved.
+        </div>
+        <div style="color: #64748b;">
+          Engineered for WooCommerce • Zero Page Reloads
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
